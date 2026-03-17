@@ -1,0 +1,92 @@
+Pig and Hive Queries (231bcada05)
+Sample Dataset
+ID,Name,Age,Gender,Department,Marks,City
+1,Aisha,20,F,CS,85,Bangalore
+2,Rahul,21,M,IT,78,Mumbai
+3,Sneha,19,F,CS,92,Delhi
+4,Arjun,22,M,ECE,67,Chennai
+5,Meera,20,F,IT,88,Hyderabad
+6,Karan,23,M,CS,73,Pune
+7,Divya,21,F,ECE,95,Kolkata
+8,Rohan,20,M,IT,81,Delhi
+9,Ananya,19,F,CS,76,Bangalore
+10,Vikram,22,M,ECE,69,Mumbai
+11,Pooja,21,F,IT,90,Chennai
+12,Amit,23,M,CS,84,Hyderabad
+
+
+Pig Queries
+
+
+students = LOAD 'students.csv' USING PigStorage(',') 
+AS (ID:int, Name:chararray, Age:int, Gender:chararray, Department:chararray, Marks:int, City:chararray);
+
+1) Filter students with marks > 80
+high_marks = FILTER students BY Marks > 80;
+
+2)Group by Department
+dept_group = GROUP students BY Department;
+
+3) Average marks per department
+avg_marks = FOREACH dept_group GENERATE group, AVG(students.Marks);
+
+4) Students from Bangalore
+blr_students = FILTER students BY City == 'Bangalore';
+
+[LOAD → loads dataset
+
+FILTER → selects rows based on condition
+
+GROUP → groups data
+
+FOREACH → performs operations like AVG]
+
+
+
+Hive Queries
+
+
+
+CREATE TABLE students (
+  ID INT,
+  Name STRING,
+  Age INT,
+  Gender STRING,
+  Department STRING,
+  Marks INT,
+  City STRING
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ',';
+
+1)Load data
+LOAD DATA INPATH 'students.csv' INTO TABLE students;
+
+2) Select all data
+SELECT * FROM students;
+
+3) Filter high scorers
+SELECT Name, Marks FROM students WHERE Marks > 80;
+
+4)Average marks per department
+SELECT Department, AVG(Marks) FROM students GROUP BY Department;
+
+ 5)Count students per city
+SELECT City, COUNT(*) FROM students GROUP BY City;
+
+
+Explanation
+
+[Creates a table with defined columns and specifies the file format.
+
+Loads data from a file into the Hive table.
+
+Retrieves all records from the table.
+
+Filters and displays students based on a condition (marks > 80).
+
+Groups data by department and calculates average marks.
+
+Counts the number of students in each city.
+
+Sorts data in descending order to find the top scorer.]

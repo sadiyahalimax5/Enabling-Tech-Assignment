@@ -1,0 +1,14 @@
+Basic Linux Commands (231bcada05)
+
+
+
+1. ls - Lists files and directories in the current directory
+2. cd - Changes the current directory
+3. pwd - Displays current directory path
+4. mkdir - Creates a new directory
+5. rm - Deletes files or directories
+6. cp - Copies files or directories
+7. mv - Moves or renames files
+8. cat - Displays file content
+9. touch - Creates an empty file
+10. man - Shows manual/help for commands
